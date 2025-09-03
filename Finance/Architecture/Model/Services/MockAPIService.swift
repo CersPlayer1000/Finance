@@ -1,11 +1,13 @@
 import Foundation
 
 class MockAPIService {
+    private var currentBalance: Double = 1000.0
+    
     private let mockBalanceJSON = """
     {
         "id": "679E1CF8-47D9-4EE2-8D3C-F13A6F12F762",
         "accountNumber": "123456",
-        "balance": 1000.0,
+        "balance": \(1000.0),
         "ownerName": "Usuário Teste"
     }
     """
@@ -32,7 +34,8 @@ class MockAPIService {
     """
     
     func fetchBalance() async throws -> Account {
-        let data = mockBalanceJSON.data(using: .utf8)!
+        let json = mockBalanceJSON.replacingOccurrences(of: "\(1000.0)", with: "\(currentBalance)")
+        let data = json.data(using: .utf8)!
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         return try decoder.decode(Account.self, from: data)
@@ -47,6 +50,12 @@ class MockAPIService {
     
     func performTransfer(amount: Double, toAccount: String) async throws -> Transaction {
         if amount <= 0 { throw NSError(domain: "Invalid amount", code: 1) }
+        if currentBalance < amount { throw NSError(domain: "Insufficient balance", code: 2) }
+        currentBalance -= amount // Simula débito no saldo
         return Transaction(amount: -amount, fromAccount: "123456", toAccount: toAccount, descriptions: "Transferência realizada")
+    }
+    
+    func updateBalance(after transaction: Transaction) async throws {
+        currentBalance += transaction.amount
     }
 }

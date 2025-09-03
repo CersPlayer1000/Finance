@@ -1,14 +1,21 @@
 import SwiftUI
+import SwiftData
 
 struct TransferView: View {
-    @StateObject private var viewModel = TransactionViewModel()
+    @Environment(\.modelContext) private var modelContext
+    @StateObject private var viewModel: TransactionViewModel
     @State private var amount: String = ""
     @State private var toAccount: String = ""
     @State private var success: Bool = false
     
+    init() {
+        _viewModel = StateObject(wrappedValue: TransactionViewModel(modelContext: nil))
+    }
+    
     var body: some View {
         Form {
             TextField("Valor (ex.: 100.00)", text: $amount)
+                .keyboardType(.decimalPad)
             TextField("Conta destino", text: $toAccount)
             Button("Transferir") {
                 if let amt = Double(amount) {
@@ -26,5 +33,13 @@ struct TransferView: View {
                     .foregroundColor(.red)
             }
         }
+        .onAppear {
+            viewModel.modelContext = modelContext
+        }
     }
+}
+
+#Preview {
+    TransferView()
+        .modelContainer(for: Transaction.self, inMemory: true)
 }

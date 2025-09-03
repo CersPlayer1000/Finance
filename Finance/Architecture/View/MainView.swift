@@ -12,3 +12,8 @@ struct MainView: View {
         }
     }
 }
+
+#Preview {
+    MainView()
+        .modelContainer(for: [Account.self, Transaction.self], inMemory: true)
+}

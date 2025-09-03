@@ -22,3 +22,8 @@ struct BalanceView: View {
         }
     }
 }
+
+#Preview {
+    BalanceView()
+        .modelContainer(for: Account.self, inMemory: true)
+}

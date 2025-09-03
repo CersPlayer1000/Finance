@@ -9,53 +9,43 @@ class TransactionViewModel: ObservableObject {
     @Published var error: Error?
     
     private let apiService = MockAPIService()
-    private let modelContext: ModelContext?
+    var modelContext: ModelContext?
     
-    init(modelContext: ModelContext? = nil) {
+    init(modelContext: ModelContext?) {
         self.modelContext = modelContext
     }
     
     func loadTransactions() async {
-        DispatchQueue.main.async { [weak self] in
-            self?.isLoading = true
-        }
+        isLoading = true
         do {
             let fetched = try await apiService.fetchTransactions()
-            DispatchQueue.main.async { [weak self, fetched] in
-                self?.transactions = fetched
-                self?.isLoading = false
-            }
-            
+            transactions = fetched
             if let context = modelContext {
                 for transaction in fetched {
                     context.insert(transaction)
                 }
-                try? context.save()
+                try context.save()
             }
+            isLoading = false
         } catch {
-            DispatchQueue.main.async { [weak self] in
-                self?.error = error
-                self?.isLoading = false
-            }
+            self.error = error
+            isLoading = false
         }
     }
     
     func performTransfer(amount: Double, toAccount: String) async -> Bool {
         do {
             let newTransaction = try await apiService.performTransfer(amount: amount, toAccount: toAccount)
-            DispatchQueue.main.async { [weak self, newTransaction] in
-                self?.transactions.append(newTransaction)
-            }
-            
+            transactions.append(newTransaction)
             if let context = modelContext {
                 context.insert(newTransaction)
-                try? context.save()
+                try context.save()
             }
+            
+            try await apiService.updateBalance(after: newTransaction)
             return true
         } catch {
-            DispatchQueue.main.async { [weak self] in
-                self?.error = error
-            }
+            self.error = error
             return false
         }
     }

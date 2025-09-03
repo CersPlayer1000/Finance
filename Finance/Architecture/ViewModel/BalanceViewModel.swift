@@ -10,20 +10,14 @@ class BalanceViewModel: ObservableObject {
     private let apiService = MockAPIService()
     
     func loadBalance() async {
-        DispatchQueue.main.async { [weak self] in
-            self?.isLoading = true
-        }
+        isLoading = true
         do {
             let fetchedAccount = try await apiService.fetchBalance()
-            DispatchQueue.main.async { [weak self, fetchedAccount] in
-                self?.account = fetchedAccount
-                self?.isLoading = false
-            }
+            account = fetchedAccount
+            isLoading = false
         } catch {
-            DispatchQueue.main.async { [weak self] in
-                self?.error = error
-                self?.isLoading = false
-            }
+            self.error = error
+            isLoading = false
         }
     }
 }
