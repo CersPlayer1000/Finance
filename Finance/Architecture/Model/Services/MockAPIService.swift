@@ -51,7 +51,7 @@ class MockAPIService {
     func performTransfer(amount: Double, toAccount: String) async throws -> Transaction {
         if amount <= 0 { throw NSError(domain: "Invalid amount", code: 1) }
         if currentBalance < amount { throw NSError(domain: "Insufficient balance", code: 2) }
-        currentBalance -= amount // Simula débito no saldo
+        currentBalance -= amount
         return Transaction(amount: -amount, fromAccount: "123456", toAccount: toAccount, descriptions: "Transferência realizada")
     }
     

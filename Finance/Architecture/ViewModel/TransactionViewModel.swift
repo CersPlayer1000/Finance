@@ -19,13 +19,16 @@ class TransactionViewModel: ObservableObject {
         isLoading = true
         do {
             let fetched = try await apiService.fetchTransactions()
-            transactions = fetched
             if let context = modelContext {
-                for transaction in fetched {
+                let existingIds = try context.fetch(FetchDescriptor<Transaction>()).map {
+                    $0.id
+                }
+                for transaction in fetched where !existingIds.contains(transaction.id) {
                     context.insert(transaction)
                 }
                 try context.save()
             }
+            transactions = fetched
             isLoading = false
         } catch {
             self.error = error
@@ -41,7 +44,6 @@ class TransactionViewModel: ObservableObject {
                 context.insert(newTransaction)
                 try context.save()
             }
-            
             try await apiService.updateBalance(after: newTransaction)
             return true
         } catch {

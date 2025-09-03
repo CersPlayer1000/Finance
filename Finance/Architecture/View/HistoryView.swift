@@ -4,7 +4,7 @@ import SwiftData
 struct HistoryView: View {
     @Environment(\.modelContext) private var modelContext
     @StateObject private var viewModel: TransactionViewModel
-    @Query private var transactions: [Transaction]
+    @Query(sort: \Transaction.date, order: .reverse) private var transactions: [Transaction]
     
     init() {
         _viewModel = StateObject(wrappedValue: TransactionViewModel(modelContext: nil))
@@ -18,8 +18,8 @@ struct HistoryView: View {
         }
         .onAppear {
             Task {
-                await viewModel.loadTransactions()
                 viewModel.modelContext = modelContext
+                await viewModel.loadTransactions()
             }
         }
         .overlay {
