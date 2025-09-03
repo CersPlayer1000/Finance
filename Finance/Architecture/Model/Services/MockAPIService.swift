@@ -3,7 +3,7 @@ import Foundation
 class MockAPIService {
     private let mockBalanceJSON = """
     {
-        "id": "00000000-0000-0000-0000-000000000000",
+        "id": "679E1CF8-47D9-4EE2-8D3C-F13A6F12F762",
         "accountNumber": "123456",
         "balance": 1000.0,
         "ownerName": "Usuário Teste"
@@ -13,7 +13,7 @@ class MockAPIService {
     private let mockTransactionsJSON = """
     [
         {
-            "id": "11111111-1111-1111-1111-111111111111",
+            "id": "06EF1A91-AD55-4191-94D8-8473881ED177",
             "amount": 200.0,
             "date": "2025-09-01T10:00:00Z",
             "fromAccount": "123456",
@@ -21,7 +21,7 @@ class MockAPIService {
             "descriptions": "Transferência recebida"
         },
         {
-            "id": "22222222-2222-2222-2222-222222222222",
+            "id": "3FF3D55A-710E-4CAB-9B19-BCF3079F34B0",
             "amount": -100.0,
             "date": "2025-09-02T14:00:00Z",
             "fromAccount": "123456",
