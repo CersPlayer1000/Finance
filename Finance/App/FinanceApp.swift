@@ -1,10 +1,3 @@
-//
-//  FinanceApp.swift
-//  Finance
-//
-//  Created by Carlos Eduardo on 03/09/25.
-//
-
 import SwiftUI
 import SwiftData
 

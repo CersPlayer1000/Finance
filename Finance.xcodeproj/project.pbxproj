@@ -29,9 +29,30 @@
 		0705359F2E68BA9100F9E2DB /* FinanceUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FinanceUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		070537152E68BDB900F9E2DB /* Exceptions for "Finance" folder in "FinanceTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				SupportingFiles/XCDataModeld/Finance.xcdatamodeld,
+			);
+			target = 070535942E68BA9100F9E2DB /* FinanceTests */;
+		};
+		070537162E68BDB900F9E2DB /* Exceptions for "Finance" folder in "FinanceUITests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				SupportingFiles/XCDataModeld/Finance.xcdatamodeld,
+			);
+			target = 0705359E2E68BA9100F9E2DB /* FinanceUITests */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		070535882E68BA8F00F9E2DB /* Finance */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				070537152E68BDB900F9E2DB /* Exceptions for "Finance" folder in "FinanceTests" target */,
+				070537162E68BDB900F9E2DB /* Exceptions for "Finance" folder in "FinanceUITests" target */,
+			);
 			path = Finance;
 			sourceTree = "<group>";
 		};
