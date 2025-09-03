@@ -13,12 +13,16 @@ final class FinanceUITests: XCTestCase {
     func testExample() throws {
         let app = XCUIApplication()
         app.launch()
-    }
-
-    @MainActor
-    func testLaunchPerformance() throws {
-        measure(metrics: [XCTApplicationLaunchMetric()]) {
-            XCUIApplication().launch()
-        }
+        
+        app.tabBars.buttons["Saldo"].tap()
+        XCTAssertTrue(app.staticTexts["Saldo: R$ 1000.00"].exists)
+        
+        app.tabBars.buttons["Transferir"].tap()
+        app.textFields["Valor (ex.: 100.00)"].tap()
+        app.textFields["Valor (ex.: 100.00)"].typeText("50")
+        app.textFields["Conta destino"].tap()
+        app.textFields["Conta destino"].typeText("654321")
+        app.buttons["Transferir"].tap()
+        XCTAssertTrue(app.staticTexts["Transferência realizada com sucesso!"].exists)
     }
 }
