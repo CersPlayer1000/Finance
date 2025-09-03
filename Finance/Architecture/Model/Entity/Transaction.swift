@@ -2,7 +2,7 @@ import Foundation
 import SwiftData
 
 @Model
-final class Transaction: Codable {
+final class Transaction: Codable, Sendable {
     var id: UUID
     var amount: Double
     var date: Date

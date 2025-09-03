@@ -2,7 +2,7 @@ import Foundation
 import SwiftData
 
 @Model
-final class Account: Codable {
+final class Account: Codable, Sendable {
     var id: UUID
     var accountNumber: String
     var balance: Double

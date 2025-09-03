@@ -34,7 +34,7 @@ class MockAPIService {
     func fetchBalance() async throws -> Account {
         let data = mockBalanceJSON.data(using: .utf8)!
         let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601  // Para decodificar datas ISO
+        decoder.dateDecodingStrategy = .iso8601
         return try decoder.decode(Account.self, from: data)
     }
     

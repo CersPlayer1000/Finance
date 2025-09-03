@@ -1,6 +1,7 @@
 import Foundation
 import Combine
 
+@MainActor
 class BalanceViewModel: ObservableObject {
     @Published var account: Account?
     @Published var isLoading: Bool = false
@@ -9,17 +10,19 @@ class BalanceViewModel: ObservableObject {
     private let apiService = MockAPIService()
     
     func loadBalance() async {
-        DispatchQueue.main.async { self.isLoading = true }
+        DispatchQueue.main.async { [weak self] in
+            self?.isLoading = true
+        }
         do {
             let fetchedAccount = try await apiService.fetchBalance()
-            DispatchQueue.main.async {
-                self.account = fetchedAccount
-                self.isLoading = false
+            DispatchQueue.main.async { [weak self, fetchedAccount] in
+                self?.account = fetchedAccount
+                self?.isLoading = false
             }
         } catch {
-            DispatchQueue.main.async {
-                self.error = error
-                self.isLoading = false
+            DispatchQueue.main.async { [weak self] in
+                self?.error = error
+                self?.isLoading = false
             }
         }
     }
